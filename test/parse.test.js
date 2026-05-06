@@ -6,6 +6,14 @@ test('parses simple comma-separated values', () => {
   assert.deepEqual(parseLine('a,b,c'), ['a', 'b', 'c']);
 });
 
+test('parses a quoted field with embedded comma', () => {
+  assert.deepEqual(parseLine('"a,b",c'), ['a,b', 'c']);
+});
+
+test('parses two quoted fields', () => {
+  assert.deepEqual(parseLine('"x","y"'), ['x', 'y']);
+});
+
 test('parses a single field', () => {
   assert.deepEqual(parseLine('only'), ['only']);
 });
